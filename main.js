@@ -1,4 +1,4 @@
-import init, { FileProcessor, process_file } from './pkg/wasm_file_processor.js';
+import init, { FileProcessor, process_file, srt_to_txt } from './pkg/wasm_file_processor.js';
 
 class WASMFileProcessor {
     constructor() {
@@ -14,7 +14,7 @@ class WASMFileProcessor {
     async initializeWASM() {
         try {
             await init();
-            this.wasmModule = { FileProcessor, process_file };
+            this.wasmModule = { FileProcessor, process_file, srt_to_txt };
             this.updateStatus('WASM loaded successfully!', 'success');
         } catch (error) {
             console.error('Failed to load WASM:', error);
@@ -64,24 +64,20 @@ class WASMFileProcessor {
         try {
             this.updateStatus('Processing file...', 'info');
             
-            const arrayBuffer = await this.currentFile.arrayBuffer();
-            const uint8Array = new Uint8Array(arrayBuffer);
-            
-            // Method 1: Using the FileProcessor class
-            this.processor = new this.wasmModule.FileProcessor();
-            this.processor.load_data(uint8Array);
-            
-            // Get stats before processing
-            const stats = this.processor.get_stats();
-            document.getElementById('processingInfo').innerHTML = `
-                <strong>Processing Stats:</strong> ${stats}
-            `;
-            
-            // Process the data
-            this.processedData = this.processor.process_data();
-            
-            // Method 2: Alternative using the direct function
-            // this.processedData = this.wasmModule.process_file(uint8Array);
+            // If it's an SRT file, read as text and convert to TXT via WASM
+            const filename = (this.currentFile.name || '').toLowerCase();
+            if (filename.endsWith('.srt')) {
+                const srtText = await this.currentFile.text();
+                // Call the exported wasm function which returns a JS string
+                const txt = this.wasmModule.srt_to_txt(srtText);
+                this.processedData = txt; // keep as string for download
+                document.getElementById('processingInfo').innerHTML = `
+                    <strong>Processing:</strong> Converted SRT to TXT
+                `;
+            } else {
+                alert('Unsupported file type. Please upload an SRT file.');
+                return;
+            }
             
             document.getElementById('downloadBtn').disabled = false;
             this.updateStatus('File processed successfully! Click "Download Result" to save.', 'success');
@@ -99,12 +95,23 @@ class WASMFileProcessor {
         }
 
         try {
-            const blob = new Blob([this.processedData]);
-            const url = URL.createObjectURL(blob);
-            
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `processed_${this.currentFile.name}`;
+                let blob;
+                let downloadName = `processed_${this.currentFile.name}`;
+
+                if (typeof this.processedData === 'string') {
+                    blob = new Blob([this.processedData], { type: 'text/plain;charset=utf-8' });
+                    // Ensure .txt extension for SRT conversions
+                    const baseName = this.currentFile.name.replace(/\.srt$/i, '');
+                    downloadName = `processed_${baseName || 'file'}.txt`;
+                } else {
+                    blob = new Blob([this.processedData]);
+                }
+
+                const url = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = downloadName;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);

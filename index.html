@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WASM File Processor</title>
+    <title>Offline SRT to TXT Converter</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <h1>WASM File Processor</h1>
-        
+        <h2>Offline SRT to TXT Converter</h2>
+        <p>Using WASM</p>
+        <div class="status">
+            <div id="statusMessage"></div>
+        </div>
         <div class="upload-section">
             <input type="file" id="fileInput" class="file-input">
             <label for="fileInput" class="file-label">
@@ -25,10 +28,6 @@
 
         <div class="result-section">
             <button id="downloadBtn" class="btn download-btn" disabled>Download Result</button>
-        </div>
-
-        <div class="status">
-            <div id="statusMessage"></div>
         </div>
     </div>
 

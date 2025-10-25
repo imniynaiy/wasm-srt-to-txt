@@ -1,4 +1,4 @@
-import init, { FileProcessor, process_file, srt_to_txt } from './pkg/wasm_file_processor.js';
+import init, { FileProcessor, process_file, srt_to_txt } from './pkg/wasm_srt_to_txt.js';
 
 class WASMFileProcessor {
     constructor() {

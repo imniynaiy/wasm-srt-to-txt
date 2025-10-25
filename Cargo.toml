@@ -1,5 +1,5 @@
 [package]
-name = "wasm-file-processor"
+name = "wasm-srt-to-txt"
 version = "0.1.0"
 edition = "2021"
 

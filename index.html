@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASM File Processor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>WASM File Processor</h1>
+        
+        <div class="upload-section">
+            <input type="file" id="fileInput" class="file-input">
+            <label for="fileInput" class="file-label">
+                <span>Choose File</span>
+            </label>
+            <button id="processBtn" class="btn process-btn" disabled>Process File</button>
+        </div>
+
+        <div class="info-section">
+            <div id="fileInfo" class="file-info"></div>
+            <div id="processingInfo" class="processing-info"></div>
+        </div>
+
+        <div class="result-section">
+            <button id="downloadBtn" class="btn download-btn" disabled>Download Result</button>
+        </div>
+
+        <div class="status">
+            <div id="statusMessage"></div>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

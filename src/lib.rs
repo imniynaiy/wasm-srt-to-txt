@@ -117,8 +117,7 @@ fn srt_to_plain_text(s: &str) -> String {
         out_lines.push(current_block.join(" ").trim().to_string());
     }
 
-    // Join caption blocks with two newlines to keep paragraph breaks.
-    out_lines.join("\n\n")
+    out_lines.join("\n")
 }
 
 #[wasm_bindgen]
